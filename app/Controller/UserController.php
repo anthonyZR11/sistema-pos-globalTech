@@ -79,18 +79,15 @@ class UserController extends BaseController
 
     CloudinaryHelper::init();
     $cloudinary = new CloudinaryHelper();
-
     $userPhoto = User::where('id', $userId)->select('photo')->first();
 
     try {
-      if (!empty($fileTmpName) && empty($userPhoto["photo"])) {
         $cloudImage = $cloudinary->uploadFile($fileTmpName, [
           'folder' => 'users',
           'public_id' => uniqid(),
           'resource_type' => 'image', // o 'auto'
           'unique_filename' => false
         ]);
-      }
 
       $filePhoto = $cloudImage['secure_url'] ?? $userPhoto["photo"];
 

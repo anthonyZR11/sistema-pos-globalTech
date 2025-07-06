@@ -1,6 +1,7 @@
 <?php
 
 use App\Controller\BrandProductController;
+use App\Controller\HomeController;
 use App\Middleware\AuthMiddleware;
 
 use App\Controller\CategoryProductController;
@@ -15,6 +16,8 @@ $router->post('/login', [LoginController::class, 'loginUser']);
 
 $router->group(['middleware' => [AuthMiddleware::class]], function ($router) {
   // Rutas de la API que requieren autenticación
+  $router->get('/summary', [HomeController::class, 'getSummaryData']);
+
   $router->get('/users', [UserController::class, 'show']);
   $router->post('/users', [UserController::class, 'create']);
   $router->post('/users/{id}', [UserController::class, 'update']);

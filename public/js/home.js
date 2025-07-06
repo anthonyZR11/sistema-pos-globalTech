@@ -62,4 +62,22 @@ $(function () {
       }
     }, 100);
   }
-})
+
+  $.ajax({
+    url: "/api/summary",
+    type: "GET",
+    dataType: "json",
+    success: function (response) {
+      if (response.status === "success") {
+        console.log("Summary data:", response.data);
+        $('#total-sells').text(" S/. " + response.data.total_sells);
+        $('#new-orders').text(response.data.total_orders);
+        $('#user-registrations').text(response.data.total_users);
+        $('#total-products').text(response.data.total_products);
+      }
+    },
+    error: function (xhr, status, error) {
+      console.error("Error fetching summary data:", error);
+    }
+  });
+});

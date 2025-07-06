@@ -37,7 +37,6 @@ class BaseController
       'roles' => $roles,
       'views' => $views
     ];
-
     return $data;
   }
 
@@ -49,8 +48,6 @@ class BaseController
     
     $data = self::getDataUserToken();
 
-
-    
     if (file_exists($viewPath)) {
       if (isset($data) && $data !== null) {
         $viewFiles = array_column($data['views']->toArray(), 'file');

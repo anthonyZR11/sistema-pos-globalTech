@@ -31,6 +31,7 @@ $router->group(['middleware' => [AuthMiddleware::class]], function ($router) {
   $router->get('/usuarios', [UserController::class, 'index']);
   $router->get('/roles', [RoleController::class, 'index']);
   $router->get('/compañia', [companyController::class, 'index']);
+  $router->get('/punto-de-venta', [CartSaleController::class, 'index']);
   $router->get('/productos', [ProductController::class, 'index']);
   $router->get('/categorias', [CategoryProductController::class, 'index']);
   $router->get('/sub-categorias', [CategoryProductController::class, 'index']);

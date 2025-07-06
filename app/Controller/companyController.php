@@ -9,7 +9,7 @@ class companyController extends BaseController
 
   public function index(Request $request)
   {
-    $this->render("company", []);
+    $this->render("company");
   }
 
   public function show(Request $request)

@@ -14,6 +14,8 @@ class OrderController extends BaseController
 
     $input = json_decode(file_get_contents('php://input'), true);
     $products = $input["products"] ?? null;
+    $user = self::getDataUserToken();
+    $userId = $user['user']['id'] ?? null;
     $totalAmount = 0;
 
     DB::connection()->beginTransaction();
@@ -22,7 +24,7 @@ class OrderController extends BaseController
         $totalAmount += floatval($product["subtotal"]);
       };
 
-      $order = Order::create(["total" => $totalAmount]);
+      $order = Order::create(["total" => $totalAmount, "user_id" => $userId]);
 
 
       foreach ($products as $product) {

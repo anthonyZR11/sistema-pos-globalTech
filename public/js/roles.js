@@ -14,8 +14,6 @@ $(function () {
             $(this).append('<option value="' + role.id + '">' + role.name + '</option>');
           }.bind(this));
         });
-        // Process the roles data
-        console.log(response.data);
       } else {
         console.error("Error fetching roles:", response.message);
       }
@@ -59,7 +57,10 @@ $(function () {
           const views = uniqueViews.map(view => ({
             id: view.id,
             text: view.name,
-            parent: view.parent_id ?? "#"
+            parent: view.parent_id ?? "#",
+            state: {
+              opened: false              // 👈 esto lo mantiene cerrado al iniciar
+            }
           }));
 
           callback(views);
@@ -83,47 +84,42 @@ $(function () {
       'check_callback': true,
       'data': function (obj, callback) {
         const selectedRole = $('#selectRole').val();
+
         loadTreeData(selectedRole, callback);
       }
     },
     "plugins": ["dnd", "checkbox"],
-
+    "checkbox": {
+      "three_state": false,
+      // "cascade": "none"
+    }
   });
-
-  // // 7 bind to events triggered on the tree
-  // $('#jstree').on("changed.jstree", function (e, data) {
-  //   console.log(data.selected);
-  // });
 
   // 8 interact with the tree - either way is OK
   $('button').on('click', function () {
     var tree = $('#jstree').jstree(true);
     var selectedNodes = tree.get_selected();
 
-    console.log(selectedNodes);
-
-
+    const fullNodeList = []
     selectedNodes.forEach(function (id) {
       const views = tree.get_node(id);
-      console.log(views);
+      fullNodeList.push(views.id);
+      if (views.parent !== "#" && fullNodeList.indexOf(tree.get_node(views.parent).id) === -1) {
+        fullNodeList.push(tree.get_node(views.parent).id);
+      }
     });
-
-    console.log(selectedNodes);
-
 
     $.ajax({
       url: "/api/roles/views",
       type: "POST",
       data: JSON.stringify({
         role_id: $('#selectRole').val(),
-        views: selectedNodes
+        views: fullNodeList
       }),
       contentType: "application/json",
       success: function (response) {
         if (response.status === "success") {
-          console.log("Views assigned successfully");
-        } else {
-          console.error("Error assigning views:", response.message);
+          alert("Vistas asignadas correctamente al rol.");
         }
       },
       error: function (xhr, status, error) {
@@ -134,13 +130,10 @@ $(function () {
 
   // Marca las vistas asignadas al rol después del refresh
   $('#jstree').on('loaded.jstree refresh.jstree', function () {
-    console.log(viewSelected);
-
     const tree = $('#jstree').jstree(true);
     const nodes = tree.get_json('#', { flat: true });
 
     const idsToSelect = (viewSelected || []).map(view => view.id);
-
     tree.deselect_all();        // Limpia selección previa
     tree.select_node(idsToSelect);
 
@@ -151,6 +144,7 @@ $(function () {
       $('#jstree').show();
       $('#emptyMessage').hide();
     }
+    tree.close_all();
   });
 
   $('#selectRole').on('change', function () {

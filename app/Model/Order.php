@@ -12,6 +12,7 @@ class Order extends Model
 
   protected $fillable = [
     'total',
+    'user_id',
     'created_at',
     'updated_at'
   ];
