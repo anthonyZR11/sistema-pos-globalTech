@@ -1,105 +1,27 @@
 <div class="row" bis_skin_checked="1">
   <div class="col-12" bis_skin_checked="1">
     <div class="card" bis_skin_checked="1">
-      <div class="card-header" bis_skin_checked="1">
-        <h3 class="card-title">DataTable with default features</h3>
-      </div>
       <!-- /.card-header -->
       <div class="card-body" bis_skin_checked="1">
-        <div id="example1_wrapper" class="dataTables_wrapper dt-bootstrap4" bis_skin_checked="1">
+        <div id="example1_wrapper" bis_skin_checked="1">
           <div class="row" bis_skin_checked="1">
             <div class="col-sm-12" bis_skin_checked="1">
-              <table id="example1" class="table table-bordered table-striped dataTable dtr-inline collapsed" aria-describedby="example1_info">
+              <table id="tableUser" class="table table-bordered table-striped" style="width:1100px">
                 <thead>
                   <tr>
-                    <th class="sorting sorting_asc" tabindex="0" aria-controls="example1" rowspan="1" colspan="1" aria-sort="ascending" aria-label="Rendering engine: activate to sort column descending">Rendering engine</th>
-                    <th class="sorting" tabindex="0" aria-controls="example1" rowspan="1" colspan="1" aria-label="Browser: activate to sort column ascending">Browser</th>
-                    <th class="sorting" tabindex="0" aria-controls="example1" rowspan="1" colspan="1" aria-label="Platform(s): activate to sort column ascending">Platform(s)</th>
-                    <th class="sorting" tabindex="0" aria-controls="example1" rowspan="1" colspan="1" aria-label="Engine version: activate to sort column ascending">Engine version</th>
-                    <th class="sorting" tabindex="0" aria-controls="example1" rowspan="1" colspan="1" aria-label="CSS grade: activate to sort column ascending" style="display: none;">CSS grade</th>
+                    <th>Id</th>
+                    <th>Nombres</th>
+                    <th>Apellidos</th>
+                    <th>Correo</th>
+                    <th>Rol</th>
+                    <th>Foto</th>
+                    <th>Estado</th>
+                    <th>Fecha de registro</th>
+                    <th>Opciones</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr class="odd">
-                    <td class="dtr-control sorting_1" tabindex="0">Gecko</td>
-                    <td>Firefox 1.0</td>
-                    <td>Win 98+ / OSX.2+</td>
-                    <td>1.7</td>
-                    <td style="display: none;">A</td>
-                  </tr>
-                  <tr class="even">
-                    <td class="dtr-control sorting_1" tabindex="0">Gecko</td>
-                    <td>Firefox 1.5</td>
-                    <td>Win 98+ / OSX.2+</td>
-                    <td>1.8</td>
-                    <td style="display: none;">A</td>
-                  </tr>
-                  <tr class="odd">
-                    <td class="dtr-control sorting_1" tabindex="0">Gecko</td>
-                    <td>Firefox 2.0</td>
-                    <td>Win 98+ / OSX.2+</td>
-                    <td>1.8</td>
-                    <td style="display: none;">A</td>
-                  </tr>
-                  <tr class="even">
-                    <td class="dtr-control sorting_1" tabindex="0">Gecko</td>
-                    <td>Firefox 3.0</td>
-                    <td>Win 2k+ / OSX.3+</td>
-                    <td>1.9</td>
-                    <td style="display: none;">A</td>
-                  </tr>
-                  <tr class="odd">
-                    <td class="sorting_1 dtr-control">Gecko</td>
-                    <td>Camino 1.0</td>
-                    <td>OSX.2+</td>
-                    <td>1.8</td>
-                    <td style="display: none;">A</td>
-                  </tr>
-                  <tr class="even">
-                    <td class="sorting_1 dtr-control">Gecko</td>
-                    <td>Camino 1.5</td>
-                    <td>OSX.3+</td>
-                    <td>1.8</td>
-                    <td style="display: none;">A</td>
-                  </tr>
-                  <tr class="odd">
-                    <td class="sorting_1 dtr-control">Gecko</td>
-                    <td>Netscape 7.2</td>
-                    <td>Win 95+ / Mac OS 8.6-9.2</td>
-                    <td>1.7</td>
-                    <td style="display: none;">A</td>
-                  </tr>
-                  <tr class="even">
-                    <td class="sorting_1 dtr-control">Gecko</td>
-                    <td>Netscape Browser 8</td>
-                    <td>Win 98SE+</td>
-                    <td>1.7</td>
-                    <td style="display: none;">A</td>
-                  </tr>
-                  <tr class="odd">
-                    <td class="sorting_1 dtr-control">Gecko</td>
-                    <td>Netscape Navigator 9</td>
-                    <td>Win 98+ / OSX.2+</td>
-                    <td>1.8</td>
-                    <td style="display: none;">A</td>
-                  </tr>
-                  <tr class="even">
-                    <td class="sorting_1 dtr-control">Gecko</td>
-                    <td>Mozilla 1.0</td>
-                    <td>Win 95+ / OSX.1+</td>
-                    <td>1</td>
-                    <td style="display: none;">A</td>
-                  </tr>
                 </tbody>
-                <tfoot>
-                  <tr>
-                    <th rowspan="1" colspan="1">Rendering engine</th>
-                    <th rowspan="1" colspan="1">Browser</th>
-                    <th rowspan="1" colspan="1">Platform(s)</th>
-                    <th rowspan="1" colspan="1">Engine version</th>
-                    <th rowspan="1" colspan="1" style="display: none;">CSS grade</th>
-                  </tr>
-                </tfoot>
               </table>
             </div>
           </div>
@@ -110,4 +32,96 @@
     <!-- /.card -->
   </div>
   <!-- /.col -->
+</div>
+
+<div class="modal fade" id="modalUser" data-backdrop="static" data-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header bg-primary">Crear usuario</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body p-0">
+        <form id="formUser">
+          <div class="card-body">
+            <div class="form-row">
+              <div class="form-group col-md-6">
+                <label for="firstName">Nombres</label>
+                <input type="text" name="firstName" class="form-control" id="firstName" placeholder="Nombres">
+              </div>
+              <div class="form-group col-md-6">
+                <label for="lastName">Apellidos</label>
+                <input type="text" name="lastName" class="form-control" id="lastName" placeholder="Apellidos">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group col-12">
+                <label for="email">Correo</label>
+                <input type="email" name="email" class="form-control" id="email" placeholder="Correo">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group col-7">
+                <label for="filePhoto" class="form-label">Foto del usuario</label>
+                <input class="form-control" type="file" name="filePhoto" id="filePhoto" multiple />
+              </div>
+              <div class="form-group col-5">
+                <figure class="avatar">
+                  <img src="https://res.cloudinary.com/djiqe93ak/image/upload/v1747278061/234243224242.avif" id="imagePreview" alt="image user">
+                </figure>
+              </div>
+
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+        <button type="button" class="btn btn-primary" id="saveUser">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- <div class="btn-group" bis_skin_checked="1">
+              <button type="button" class="btn btn-sm btn-info dropdown-toggle dropdown-icon d-flex button-table-style" data-toggle="dropdown" aria-expanded="false">
+                <i class="fas fa-ellipsis-v"></i>
+              </button>
+              <div class="dropdown-menu" role="menu" bis_skin_checked="1" style="">
+                <a class="dropdown-item btnEditar" href="#" data-toggle="modal" data-target="#modalUser">Editar</a>
+                <a class="dropdown-item" href="#">Desactivar</a>
+              </div>
+            </div> -->
+</div>
+<div class="modal fade" id="modalChangePassword" data-backdrop="static" data-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header bg-primary">Cambiar contraseña</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body p-0">
+        <form id="formPassword">
+          <div class="card-body">
+            <div class="form-row">
+              <div class="form-group col-md-12">
+                <label for="firstName">Nueva contraseña</label>
+                <input type="password" name="password" class="form-control" id="password" placeholder="**********">
+              </div>
+              <div class="form-group col-md-12">
+                <label for="firstName">Confirmar contraseña</label>
+                <input type="password" name="confirmPassword" class="form-control" id="confirmPassword" placeholder="**********">
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+        <button type="button" class="btn btn-primary" id="savePassword">Guardar</button>
+      </div>
+    </div>
+  </div>
 </div>

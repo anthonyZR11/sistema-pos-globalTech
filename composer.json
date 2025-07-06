@@ -19,6 +19,7 @@
         "illuminate/events": "^12.12",
         "nesbot/carbon": "^3.9",
         "firebase/php-jwt": "^6.11",
-        "illuminate/http": "^12.12"
+        "illuminate/http": "^12.12",
+        "cloudinary/cloudinary_php": "^3.1"
     }
 }

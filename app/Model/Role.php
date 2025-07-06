@@ -9,6 +9,14 @@ class Role extends Model
     protected $primaryKey = 'id'; // Clave primaria de la tabla
     public $timestamps = false; // Desactivar los timestamps automáticos (created_at, updated_at)
 
+    protected $fillable = [
+        'id',
+        'name',
+        'description',
+        'status',
+        'created_at',
+        'updated_at'
+    ];
     // Definir las relaciones con otras tablas si es necesario
     public function users()
     {

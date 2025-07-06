@@ -45,13 +45,13 @@
     <li class="nav-item dropdown">
       <a href="#" class="nav-link" data-toggle="dropdown">
         <div class="user-panel  d-flex pb-1">
-          <img src="dist/img/<?= $data["user"]["photo"] ?>-128x128.jpg" class="image img-circle pl-0" style="width: 24px; border: 1px solid gray;"  alt="User Image">
+          <img src="<?= $data["user"]["photo"] ?>" class="image img-circle pl-0" style="width: 24px; border: 1px solid gray;"  alt="User Image">
         </div>
       </a>
       <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
         <!-- User image -->
         <li class="user-header">
-          <img src="dist/img/<?= $data["user"]["photo"] ?>-128x128.jpg" class="user-image img-circle" alt="User Image">
+          <img src="<?= $data["user"]["photo"] ?>" class="user-image img-circle" alt="User Image">
 
           <p>
           <?= $data["user"]["fullName"] ?>

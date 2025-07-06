@@ -2,13 +2,25 @@
 
 namespace App\Model;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class User extends Model
 {
+  use SoftDeletes;
+  
     protected $table = 'users'; // Nombre de la tabla en la base de datos
     protected $primaryKey = 'id'; // Clave primaria de la tabla
     public $timestamps = false; // Desactivar los timestamps automáticos (created_at, updated_at)
 
+    protected $fillable = [
+      'firstName',
+      'lastName',
+      'fullName',
+      'email',
+      'photo',
+      'password'
+  ];
+  
     protected $hidden = [
       'password',
       'updated_at',

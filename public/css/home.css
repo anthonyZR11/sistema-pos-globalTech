@@ -40,3 +40,32 @@
 .pull-right {
   float: right !important;
 }
+
+.button-group-table-style {
+  display: flex;
+  gap: .3rem;
+  padding: .45rem .55rem;
+  align-items: center;
+  justify-content: center;
+}
+.button-table-style {
+  gap: .7rem;
+  padding: .45rem .55rem;
+  align-items: center;
+  justify-content: center;
+}
+
+tr.child ul li {
+  text-align: inherit !important;
+}
+
+/* 1. Creamos los keyframes */
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+/* 2. La clase que la aplica */
+.fade-out {
+  animation: fadeOut 0.1s ease-in-out forwards;
+}

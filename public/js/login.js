@@ -39,7 +39,9 @@ document.addEventListener("DOMContentLoaded", function () {
         $(element).removeClass('is-invalid');
       },
 
-      submitHandler: function () {
+      submitHandler: function (event) {
+        console.log(event);
+        
         // If the form is valid, submit it via AJAX
         console.log("Form is valid, submitting via AJAX");
         
@@ -60,12 +62,15 @@ document.addEventListener("DOMContentLoaded", function () {
               window.location.href = "/home";
             } else {
               // Show an error message
-              alert("Invalid email or password. Please try again.");
+              alert(response.message);
             }
             
           },
           error: function (xhr, status, error) {
-            alert("An error occurred. Please try again.");
+            console.error("Error during login:", xhr.responseJSON);
+            alert(xhr.responseJSON.error);
+            console.error("Error during login:", error);
+            
           }
         });
       }

@@ -18,6 +18,7 @@ class App
 {
     public static function init(): BaseRouter
     {
+      require_once __DIR__ . '/helpers.php';
         $container = new Container();
 
         // Registrar Dispatcher

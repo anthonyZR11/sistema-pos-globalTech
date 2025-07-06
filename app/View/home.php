@@ -32,6 +32,16 @@
   <link rel="stylesheet" href="plugins/datatables-bs4/css/dataTables.bootstrap4.min.css">
   <link rel="stylesheet" href="plugins/datatables-responsive/css/responsive.bootstrap4.min.css">
   <link rel="stylesheet" href="plugins/datatables-buttons/css/buttons.bootstrap4.min.css">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jstree/3.2.1/themes/default/style.min.css" />
+  <!-- system -->
+  <?php
+
+  use function PHPSTORM_META\map;
+
+  if ($view && $view !== 'home'): ?>
+    <link rel="stylesheet" href="css/<?= $view ?>.css">
+  <?php endif; ?>
 </head>
 
 <body class="hold-transition sidebar-mini layout-fixed">
@@ -58,12 +68,44 @@
         <div class="container-fluid">
           <div class="row mb-2">
             <div class="col-sm-6">
-              <h1 class="m-0">Dashboard</h1>
+              <?php
+              $viewNameParent = null;
+              $viewNameSon = null;
+              $viewParentId = null;
+              $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+              $uri = urldecode(str_replace("/", "", $uri));
+
+              foreach ($data["views"] as $viewElement) {
+                if ($viewElement["file"] === $uri) {
+                  // echo json_encode($viewElement);
+                  $viewNameSon = $viewElement["name"];
+                  $viewParentId = $viewElement["parent_id"];
+                  if ($viewParentId !== null) {
+                    foreach ($data["views"] as $viewSubElement) {
+                      if ($viewSubElement["id"] === $viewParentId) {
+                        $viewNameParent = $viewSubElement["name"];
+                        break;
+                      }
+                    }
+                  }
+                  break;
+                }
+              }
+
+              // var_dump($viewParentId);
+              // var_dump($viewNameParent);
+              // var_dump($viewNameSon);
+              ?>
+              <h1 class="m-0"><?= $viewNameSon ?? "Menu principal" ?></h1>
             </div><!-- /.col -->
             <div class="col-sm-6">
               <ol class="breadcrumb float-sm-right">
-                <li class="breadcrumb-item"><a href="#">Home</a></li>
-                <li class="breadcrumb-item active">Dashboard v1</li>
+                <li class="breadcrumb-item"><?= $viewNameParent ?? $viewNameSon ?? "Menu principal"?></li>
+                <?php
+                echo ($viewParentId)
+                  ? "<li class='breadcrumb-item active'>$viewNameSon</li>"
+                  : "";
+                ?>
               </ol>
             </div><!-- /.col -->
           </div><!-- /.row -->
@@ -661,14 +703,7 @@
       <!-- /.content -->
     </div>
     <!-- /.content-wrapper -->
-    <footer class="main-footer">
-      <strong>Copyright &copy; 2014-2021 <a href="https://adminlte.io">AdminLTE.io</a>.</strong>
-      All rights reserved.
-      <div class="float-right d-none d-sm-inline-block">
-        <b>Version</b> 3.2.0
-      </div>
-    </footer>
-
+    <?php include_once __DIR__ . "/layouts/footer.php"; ?>
     <!-- Control Sidebar -->
     <aside class="control-sidebar control-sidebar-dark">
       <!-- Control sidebar content goes here -->
@@ -679,6 +714,8 @@
 
   <!-- jQuery -->
   <script src="plugins/jquery/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jstree/3.2.1/jstree.min.js"></script>
   <!-- jQuery UI 1.11.4 -->
   <script src="plugins/jquery-ui/jquery-ui.min.js"></script>
   <!-- Resolve conflict in jQuery UI tooltip with Bootstrap tooltip -->
@@ -711,32 +748,29 @@
   <!-- <script src="dist/js/demo.js"></script> -->
   <!-- AdminLTE dashboard demo (This is only for demo purposes) -->
 
-<!-- DataTables  & Plugins -->
-<script src="plugins/datatables/jquery.dataTables.min.js"></script>
-<script src="plugins/datatables-bs4/js/dataTables.bootstrap4.min.js"></script>
-<script src="plugins/datatables-responsive/js/dataTables.responsive.min.js"></script>
-<script src="plugins/datatables-responsive/js/responsive.bootstrap4.min.js"></script>
-<script src="plugins/datatables-buttons/js/dataTables.buttons.min.js"></script>
-<script src="plugins/datatables-buttons/js/buttons.bootstrap4.min.js"></script>
-<script src="plugins/jszip/jszip.min.js"></script>
-<script src="plugins/pdfmake/pdfmake.min.js"></script>
-<script src="plugins/pdfmake/vfs_fonts.js"></script>
-<script src="plugins/datatables-buttons/js/buttons.html5.min.js"></script>
-<script src="plugins/datatables-buttons/js/buttons.print.min.js"></script>
-<script src="plugins/datatables-buttons/js/buttons.colVis.min.js"></script>
+  <!-- DataTables  & Plugins -->
+  <script src="plugins/datatables/jquery.dataTables.min.js"></script>
+  <script src="plugins/datatables-bs4/js/dataTables.bootstrap4.min.js"></script>
+  <script src="plugins/datatables-responsive/js/dataTables.responsive.min.js"></script>
+  <script src="plugins/datatables-responsive/js/responsive.bootstrap4.min.js"></script>
+  <script src="plugins/datatables-buttons/js/dataTables.buttons.min.js"></script>
+  <script src="plugins/datatables-buttons/js/buttons.bootstrap4.min.js"></script>
+  <script src="plugins/jszip/jszip.min.js"></script>
+  <script src="plugins/pdfmake/pdfmake.min.js"></script>
+  <script src="plugins/pdfmake/vfs_fonts.js"></script>
+  <script src="plugins/datatables-buttons/js/buttons.html5.min.js"></script>
+  <script src="plugins/datatables-buttons/js/buttons.print.min.js"></script>
+  <script src="plugins/datatables-buttons/js/buttons.colVis.min.js"></script>
+  <!-- jquery-validation -->
+  <script src="plugins/jquery-validation/jquery.validate.min.js"></script>
+  <script src="plugins/jquery-validation/additional-methods.min.js"></script>
   <!-- <script src="dist/js/pages/dashboard.js"></script> -->
-  <script src="js/home.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
-
-  <script>
-
-$(function () {
-    $("#example1").DataTable({
-      "responsive": true, "lengthChange": false, "autoWidth": false,
-      "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"]
-    }).buttons().container().appendTo('#example1_wrapper .col-md-6:eq(0)');;
-  });
-  </script>
+  <script type="module" src="js/home.js"></script>
+  <?php if ($view && $view !== 'home'): ?>
+    <script type="module" src="js/<?= $view ?>.js"></script>
+  <?php endif; ?>
 </body>
 
 </html>
