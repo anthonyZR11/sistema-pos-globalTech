@@ -12,9 +12,7 @@ class AuthMiddleware
   // Método predeterminado que se llama automáticamente
   public function handle($request, Closure $next)
   {
-    $header = getallheaders()['Authorization'] ?? null;
-    $header = str_replace('Bearer ', '', $header);
-    $token = (!empty($header)) ? $header : $_COOKIE['jwt'] ?? null;
+    $token = $_COOKIE['jwt'] ?? null;
 
     if ($request->is('api/*')) {
       header('Content-Type: application/json');

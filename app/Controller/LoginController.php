@@ -71,8 +71,6 @@ class LoginController extends BaseController
         "status" => "success",
         "message" => "Login successful"
       ]);
-
-      exit();
     } else {
       http_response_code(401);  // Esto es equivalente a header("HTTP/1.1 401 Unauthorized")
       echo json_encode(['error' => 'Invalid email or password']);
