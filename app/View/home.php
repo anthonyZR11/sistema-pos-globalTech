@@ -100,7 +100,7 @@
             </div><!-- /.col -->
             <div class="col-sm-6">
               <ol class="breadcrumb float-sm-right">
-                <li class="breadcrumb-item"><?= $viewNameParent ?? $viewNameSon ?? "Menu principal"?></li>
+                <li class="breadcrumb-item"><?= $viewNameParent ?? $viewNameSon ?? "Menu principal" ?></li>
                 <?php
                 echo ($viewParentId)
                   ? "<li class='breadcrumb-item active'>$viewNameSon</li>"
@@ -178,6 +178,59 @@
                 </div>
               </div>
               <!-- ./col -->
+            </div>
+            <div class="row">
+              <div class="col-lg-6">
+                <div class="card">
+                  <div class="card-header border-0">
+                    <h3 class="card-title">Productos con mas ventas</h3>
+                    <div class="card-tools">
+                      <a href="#" class="btn btn-tool btn-sm">
+                        <i class="fas fa-bars"></i>
+                      </a>
+                    </div>
+                  </div>
+                  <div class="card-body table-responsive p-0">
+                    <table id="tableSummaryProducts" class="table table-striped table-valign-middle">
+                      <thead>
+                        <tr>
+                          <th>Producto</th>
+                          <th>Precio</th>
+                          <th>cantidad</th>
+                          <th>Ventas</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-6">
+                <div class="card">
+                  <div class="card-header border-0">
+                    <h3 class="card-title">Usuarios con mas ventas</h3>
+                    <div class="card-tools">
+                      <a href="#" class="btn btn-tool btn-sm">
+                        <i class="fas fa-bars"></i>
+                      </a>
+                    </div>
+                  </div>
+                  <div class="card-body table-responsive p-0">
+                    <table id="tableSummaryUsers" class="table table-striped table-valign-middle">
+                      <thead>
+                        <tr>
+                          <th>Vendedor</th>
+                          <th>cantidad</th>
+                          <th>Total</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
             </div>
             <!-- /.row -->
           <?php endif; ?>

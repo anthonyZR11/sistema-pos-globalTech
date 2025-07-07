@@ -17,6 +17,8 @@ $router->post('/login', [LoginController::class, 'loginUser']);
 $router->group(['middleware' => [AuthMiddleware::class]], function ($router) {
   // Rutas de la API que requieren autenticación
   $router->get('/summary', [HomeController::class, 'getSummaryData']);
+  $router->get('/summary-products', [HomeController::class, 'getSummaryProducts']);
+  $router->get('/summary-users', [HomeController::class, 'getSummaryUsers']);
 
   $router->get('/users', [UserController::class, 'show']);
   $router->post('/users', [UserController::class, 'create']);

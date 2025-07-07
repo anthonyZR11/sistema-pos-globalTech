@@ -28,7 +28,7 @@ $(function () {
     });
 
   })
-  
+
   // 2. Función para chequear altura y aplicar clase o lo que necesites
   function hideIconsArrowsInRezise(w) {
     if (w < 200) {
@@ -63,21 +63,78 @@ $(function () {
     }, 100);
   }
 
-  $.ajax({
-    url: "/api/summary",
-    type: "GET",
-    dataType: "json",
-    success: function (response) {
-      if (response.status === "success") {
-        console.log("Summary data:", response.data);
-        $('#total-sells').text(" S/. " + response.data.total_sells);
-        $('#new-orders').text(response.data.total_orders);
-        $('#user-registrations').text(response.data.total_users);
-        $('#total-products').text(response.data.total_products);
-      }
-    },
-    error: function (xhr, status, error) {
-      console.error("Error fetching summary data:", error);
-    }
+  $.when(
+    $.ajax({
+      url: "/api/summary",
+      type: "GET",
+      dataType: "json"
+    }),
+    $.ajax({
+      url: "/api/summary-products",
+      type: "GET",
+      dataType: "json"
+    }),
+    $.ajax({
+      url: "/api/summary-users",
+      type: "GET",
+      dataType: "json"
+    })
+  ).done(function (summaryResp, productsResp, usersResp) {
+    // Las respuestas vienen en arrays: [data, textStatus, jqXHR]
+    const summary = summaryResp[0];
+    const products = productsResp[0];
+    const users = usersResp[0];
+
+    console.log(products);
+    
+
+    renderSummary(summary.data);
+    renderProducts(products.data);
+    renderUsers(users.data);
+
+    console.log("Resumen:", summary);
+    console.log("Productos:", products);
+    console.log("Usuarios:", users);
+  }).fail(function () {
+    console.error("Alguna de las llamadas falló.");
   });
+
+  const renderSummary = (data) => {
+    $('#total-sells').text(" S/. " + data.total_sells);
+    $('#new-orders').text(data.total_orders);
+    $('#user-registrations').text(data.total_users);
+    $('#total-products').text(data.total_products);
+  }
+
+  const renderProducts = (data) => {
+    const tableSummaryProducts = $('#tableSummaryProducts tbody');
+    tableSummaryProducts.empty(); // Limpiar tabla existente
+
+    data.forEach(product => {
+      const row = `
+        <tr>
+          <td>${product.name}</td>
+          <td>S/. ${product.price_base}</td>
+          <td>${product.quantity}</td>
+          <td>S/. ${product.total}</td>
+        </tr>
+      `;
+      tableSummaryProducts.append(row);
+    });
+  }
+  const renderUsers = (data) => {
+    const tableSummaryUsers = $('#tableSummaryUsers tbody');
+    tableSummaryUsers.empty(); // Limpiar tabla existente
+
+    data.forEach(user => {
+      const row = `
+        <tr>
+          <td>${user.fullName}</td>
+          <td>${user.quantity}</td>
+          <td>S/. ${user.total}</td>
+        </tr>
+      `;
+      tableSummaryUsers.append(row);
+    });
+  }
 });

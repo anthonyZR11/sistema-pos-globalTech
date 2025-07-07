@@ -31,4 +31,38 @@ class HomeController extends BaseController
       echo json_encode(['message' => 'No data found'], JSON_PRETTY_PRINT);
     }
   }
+  public function getSummaryProducts(Request $request)
+  {
+    // Aquí puedes agregar la lógica para obtener los datos resumidos
+    $summaryProducts = DB::table('v_summary_products')->get();
+
+    if ($summaryProducts) {
+      $data = [
+        "status" => "success",
+        "message" => "Summary products retrieved successfully",
+        "data" => $summaryProducts
+      ];
+      echo json_encode($data, JSON_PRETTY_PRINT);
+    } else {
+      http_response_code(404);
+      echo json_encode(['message' => 'No data found'], JSON_PRETTY_PRINT);
+    }
+  }
+  public function getSummaryUsers(Request $request)
+  {
+    // Aquí puedes agregar la lógica para obtener los datos resumidos
+    $summaryUsers = DB::table('v_summary_users')->get();
+
+    if ($summaryUsers) {
+      $data = [
+        "status" => "success",
+        "message" => "Summary users retrieved successfully",
+        "data" => $summaryUsers
+      ];
+      echo json_encode($data, JSON_PRETTY_PRINT);
+    } else {
+      http_response_code(404);
+      echo json_encode(['message' => 'No data found'], JSON_PRETTY_PRINT);
+    }
+  }
 }
